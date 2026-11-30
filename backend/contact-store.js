@@ -67,12 +67,21 @@ function createContactStore(env = process.env) {
   if (mode === "mongodb") {
     const mongoose = require("mongoose"),
       Contact = require("./src/models/Contact");
-    if (!env.MONGODB_URI)
-      throw new Error("MONGODB_URI required for mongodb mode.");
+    if (!env.MONGODB_URI) {
+      console.error("Contact database unavailable: configure MONGODB_URI in the hosting environment.");
+      return {
+        mode,
+        async check() { return false; },
+        async save() { throw new Error("Contact database unavailable."); },
+      };
+    }
     const ready = mongoose.connect(env.MONGODB_URI, {
       serverSelectionTimeoutMS: 10000,
     });
-    ready.catch(() => {});
+    ready.then(
+      () => console.log("Contact database connected."),
+      () => console.error("Contact database connection failed; check hosting configuration and Atlas access."),
+    );
     return {
       mode,
       async check() {

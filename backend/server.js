@@ -14,6 +14,8 @@ function createApp({ store = createContactStore() } = {}) {
   if (process.env.TRUST_PROXY)
     app.set("trust proxy", Number(process.env.TRUST_PROXY));
   app.use(helmet({ contentSecurityPolicy: false }));
+  // Process liveness is independent of contact database readiness.
+  app.get("/health", (_req, res) => res.json({ status: "ok" }));
   app.get("/api/health", async (_req, res) => {
     try {
       const ready = store.check ? await store.check() : true;
@@ -140,10 +142,10 @@ if (require.main === module) {
   try {
     createApp().listen(
       Number(process.env.PORT || 5500),
-      process.env.HOST || "127.0.0.1",
+      process.env.HOST || (process.env.NODE_ENV === "production" ? "0.0.0.0" : "127.0.0.1"),
       () =>
         console.log(
-          "Portfolio: http://127.0.0.1:" + (process.env.PORT || 5500),
+          "Portfolio server listening on port " + (process.env.PORT || 5500),
         ),
     );
   } catch (e) {
