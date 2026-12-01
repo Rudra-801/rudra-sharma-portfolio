@@ -49,7 +49,7 @@ Production refuses local contact storage. Cloud credentials must be stored outsi
 
 ## Render deployment preparation
 
-The app requires a **Node/Express web service**; static-only hosting cannot run `/api/contact`. The Render Blueprint in `render.yaml` uses `npm ci` and `npm start`, sets `NODE_ENV=production`, binds to `0.0.0.0`, and checks `/api/health`. It selects the existing MongoDB adapter (`CONTACT_STORE=mongodb`). Production health checks wait for the Atlas connection, so Render will not mark the service healthy while contact storage is unavailable.
+The app requires a **Node/Express web service**; static-only hosting cannot run `/api/contact`. The Render Blueprint in `render.yaml` uses `npm ci` and `npm start`, sets `NODE_ENV=production`, binds to `0.0.0.0`, and checks `/health`. It selects the existing MongoDB adapter (`CONTACT_STORE=mongodb`). The `/health` endpoint checks HTTP process liveness; `/api/health` independently reports contact database readiness with HTTP 503 when unavailable. Contact writes never report success without persistence.
 
 Before creating the Render service, create a **separate MongoDB Atlas database and database user** for this portfolio. Add the Render service's outbound IP addresses to the Atlas project's Network Access list. Add `MONGODB_URI` as a secret in the Render dashboard; never put its value in this repository, a commit, or chat. The Blueprint's `sync: false` declares the required secret without storing it in Git. Also ensure `backend/.env`, `.env`, private keys and credential files remain ignored; `git check-ignore` can verify local secret files before a commit.
 
@@ -72,3 +72,10 @@ CSS perspective provides spatial depth without a WebGL bundle or permanent rende
 ## Real photograph provenance
 
 The current photograph is the user's uploaded `download(1).png` attachment, preserved byte-for-byte at `assets/portraits/rudra-original.png`. Background isolation uses a non-generative human segmentation mask; original RGB values are retained. No face, pose, hairstyle, proportions or clothing is generated or replaced. Production WebP assets use lossless encoding. A smaller mobile crop is selected with `<picture>` and responsive sources. The obsolete image-tool portrait and social preview depicting it were replaced.
+
+## Verified project demo boundaries
+
+- GamePro: `/projects/gamepro/index.html` — four browser games, functioning search/category filters and device-local launch counts. No invented XP, leaderboard players or win rates. The project cover is an identity graphic, not a product screenshot.
+- InsightHub: `/projects/insighthub/index.html` — reading/search/bookmark demo using sample articles. Draft messages stay on the device and are explicitly not sent. Account/publishing services require the independent backend; the portfolio does not collect account passwords for an unavailable service.
+- CodeCollab: in development; links to its actual GitHub repository.
+- NEXZO: existing external live project; its infrastructure has not been modified.

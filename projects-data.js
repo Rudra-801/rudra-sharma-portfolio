@@ -22,6 +22,7 @@ window.portfolioProjects = {
   },
   insighthub: {
     name: "InsightHub",
+    sourceUrl: "https://github.com/Rudra-801/insighthub",
     shot: "assets/project-shots/insighthub-current.png",
     url: "projects/insighthub/index.html",
     description: "Full-stack editorial and publishing platform",
@@ -42,25 +43,26 @@ window.portfolioProjects = {
   },
   gamepro: {
     name: "GamePro",
-    shot: "assets/project-shots/gamepro-current.png",
+    shot: "assets/project-shots/gamepro-cover.svg",
     url: "projects/gamepro/index.html",
     description: "Interactive browser gaming platform",
     sections: {
       Overview:
-        "Playable browser games in a shared interface. The current bundled redesign uses the NEXARC identity.",
-      Problem: "Give independent games consistent navigation and progression.",
+        "Four playable browser games with a shared GamePro library.",
+      Problem: "Give independent games consistent navigation and accessible controls.",
       Architecture:
-        "Arcade shell → game registry → isolated modules → browser profile and progression state.",
+        "Arcade shell → searchable game registry → independent game modules. Launch counts and interface preferences are stored on this device.",
       Technology: "HTML, CSS, JavaScript and browser persistence.",
       Features:
-        "2048, Flappy Nova, Reaction Rush, Aim Lab Mini and preserved original modules.",
+        "2048 with directional merges, Flappy Nova with collision and scoring, Reaction Rush timing, and Aim Lab Mini. No global leaderboard or account system is claimed.",
       Challenges:
         "Coherent navigation while games run independent interaction loops.",
-      Result: "Playable local browser games with original assets preserved.",
+      Result: "Four playable browser games. Older modules are preserved in source but are not part of the verified library.",
     },
   },
   codecollab: {
     name: "CodeCollab",
+    sourceUrl: "https://github.com/Rudra-801/CodeCollab",
     description: "Collaborative development environment · IN DEVELOPMENT",
     sections: {
       Overview: "An in-development exploration of shared coding workspaces.",

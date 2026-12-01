@@ -250,7 +250,7 @@ $$("[data-case]").forEach((b) =>
     gh.href = p.sourceUrl || (p.url ? "https://github.com/Rudra-801/rudra-sharma-portfolio/tree/main/projects/" + b.dataset.case : "https://github.com/Rudra-801");
     gh.target = "_blank";
     gh.rel = "noopener";
-    gh.textContent = p.url ? "GitHub source ↗" : "GitHub profile ↗";
+    gh.textContent = (p.url || p.sourceUrl) ? "GitHub source ↗" : "GitHub profile ↗";
     actions.append(gh);
     wrap.append(actions);
     content.append(wrap);
