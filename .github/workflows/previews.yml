@@ -22,7 +22,6 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install playwright==1.58.0 Pillow==12.2.0
-      - run: python -m playwright install --with-deps chromium
       - run: python tools/capture_projects.py
       - name: Publish changed previews
         run: |

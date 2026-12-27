@@ -49,7 +49,7 @@ def capture(browser, key, url, marker):
 
 if __name__ == "__main__":
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch()
+        browser = playwright.chromium.launch(channel="chrome" if os.getenv("GITHUB_ACTIONS") else None)
         if os.getenv("GITHUB_EVENT_NAME") != "schedule":
             for key in LOCAL:
                 capture(browser, key, f"https://preview.invalid/projects/{key}/index.html", "")
