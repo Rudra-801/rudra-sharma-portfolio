@@ -1,0 +1,38 @@
+name: Refresh public project previews
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * 1'
+  push:
+    branches: [main]
+    paths:
+      - 'projects/**'
+      - '!projects/nexzo/**'
+      - 'tools/capture_projects.py'
+permissions:
+  contents: write
+concurrency: project-previews
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts
+      - run: pip install playwright==1.58.0 Pillow==12.2.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/capture_projects.py
+      - name: Publish changed previews
+        run: |
+          git add -- assets/project-shots/*.webp
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh signed-out project previews"
+          git push origin HEAD:main

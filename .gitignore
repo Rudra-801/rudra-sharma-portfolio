@@ -17,3 +17,4 @@ backend/data/
 playwright-report/
 test-results/
 artifacts/
+__pycache__/

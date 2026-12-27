@@ -23,7 +23,7 @@ window.portfolioProjects = {
   insighthub: {
     name: "InsightHub",
     sourceUrl: "https://github.com/Rudra-801/insighthub",
-    shot: "assets/project-shots/insighthub-current.png",
+    shot: "assets/project-shots/insighthub.webp",
     url: "projects/insighthub/index.html",
     description: "Full-stack editorial and publishing platform",
     sections: {
@@ -43,7 +43,7 @@ window.portfolioProjects = {
   },
   gamepro: {
     name: "GamePro",
-    shot: "assets/project-shots/gamepro-cover.svg",
+    shot: "assets/project-shots/gamepro.webp",
     url: "projects/gamepro/index.html",
     description: "Interactive browser gaming platform",
     sections: {
@@ -63,18 +63,27 @@ window.portfolioProjects = {
   codecollab: {
     name: "CodeCollab",
     sourceUrl: "https://github.com/Rudra-801/CodeCollab",
+    url: "https://codecollab-rudra.web.app/",
+    shot: "assets/project-shots/codecollab.webp",
     description: "Collaborative development environment · IN DEVELOPMENT",
     sections: {
-      Overview: "An in-development exploration of shared coding workspaces.",
-      Problem: "Help developers work together in a shared coding context.",
-      Direction:
-        "Collaborative editing, shared sessions and synchronized workflows.",
-      Architecture:
-        "Planned: editor → shared session → realtime updates. This is a concept, not verified production architecture.",
-      Status: "In development. No shipped result or working demo is claimed.",
+      Overview: "A shared coding workspace built with React, Monaco and Yjs.",
+      Architecture: "Firebase handles authentication and storage. A separate WebSocket service shares cursor presence.",
+      Status: "Public staging preview. The screenshot shows the signed-out landing page.",
     },
   },
 };
+
+window.projectArchive = [
+  { id: "eternaldoom", name: "Eternal Doom", detail: "Dark fantasy adventure · Windows preview", url: "https://eternal-doom-game.web.app/", sourceUrl: "https://github.com/Rudra-801/eternal-doom-game", label: "Download site", icon: "M12 2 9 6v9l3 3 3-3V6z M5 14l7 4 7-4 M12 18v4" },
+  { id: "pulsechat", name: "PulseChat", detail: "Channel messaging simulation", icon: "M3 4h18v13H9l-6 4z M6 11h3l2-4 3 7 2-3h2" },
+  { id: "cartforge", name: "CartForge", detail: "Product filters and checkout simulation", icon: "M2 4h3l3 12h11l3-9H6 M9 20h2m6 0h2" },
+  { id: "quizops", name: "QuizOps", detail: "Timed quizzes and attempt history", icon: "M8 3H4v18h16V3h-4 M8 10l3 3 5-6 M8 17h8" },
+  { id: "taskflow", name: "TaskFlow Pro", detail: "Drag-and-drop Kanban board", icon: "M3 4h18v16H3z M8 8v8m4-8v4m4-4v6" },
+  { id: "studenthub", name: "StudentHub", detail: "Academic records and CSV export", icon: "M2 9l10-5 10 5-10 5z M6 11v6l6 3 6-3v-6 M22 9v7" },
+  { id: "expenseflow", name: "ExpenseFlow", detail: "Transactions and budget tracking", icon: "M20 8H4V5l14-3v6 M4 8v13h17V8 M21 12h-7v5h7" },
+];
+
 window.portfolioHighlights = [
   { title: "Personalized Recommendations", description: "Academics displays a recommended next subject and its current mastery context, with an action to continue studying.", file: "recommendations.png", label: "ACADEMIC NEXT ACTION", page: "academics.html", alt: "Real NEXZO Academics recommended next action and current subjects" },
   { title: "Complete Student Ecosystem", description: "The live Home view links Academics, Career, Planner, Community, Dashboard and Study Assistant in one workspace.", file: "home.png", label: "STUDENT WORKSPACE", page: "Home.html", alt: "Real NEXZO Home with navigation to the student modules" },

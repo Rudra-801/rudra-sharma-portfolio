@@ -1,0 +1,54 @@
+"""Capture only bundled demos and two signed-out public landing pages."""
+import io
+import os
+import subprocess
+from pathlib import Path
+from PIL import Image
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "assets/project-shots"
+PUBLIC = {
+    "eternaldoom": ("https://eternal-doom-game.web.app/", "Even gods"),
+    "codecollab": ("https://codecollab-rudra.web.app/", "Build Faster"),
+}
+LOCAL = "insighthub gamepro pulsechat cartforge quizops taskflow studenthub expenseflow".split()
+
+
+def capture(browser, key, url, marker):
+    page = browser.new_page(viewport={"width": 1280, "height": 720}, reduced_motion="reduce")
+    errors = []
+    page.on("pageerror", lambda error: errors.append(error.name))
+    response = page.goto(url, wait_until="domcontentloaded")
+    if not response.ok or page.url.split("/")[2] != url.split("/")[2]:
+        raise RuntimeError(key)
+    if marker:
+        page.get_by_text(marker, exact=False).first.wait_for(timeout=8500)
+    else:
+        page.wait_for_function("document.body.innerText.trim().length > 50")
+    page.evaluate("document.fonts.ready")
+    page.wait_for_timeout(1500)
+    frame = Image.open(io.BytesIO(page.screenshot(animations="disabled")))
+    if errors or frame.convert("L").entropy() < 1:
+        raise RuntimeError(f"Invalid preview for {key}")
+    frame.save(OUT / (key + ".webp"), quality=91, method=6)
+    print(key, response.status, flush=True)
+    page.close()
+
+
+if __name__ == "__main__":
+    server = subprocess.Popen(["node", "-e",
+        "require('./backend/server').createApp({store:{}}).listen(0,'127.0.0.1',function(){console.log(this.address().port)})"],
+        cwd=ROOT, stdout=subprocess.PIPE, text=True)
+    try:
+        port = int(server.stdout.readline())
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch()
+            for key in ([] if os.getenv("GITHUB_EVENT_NAME") == "schedule" else LOCAL):
+                capture(browser, key, f"http://127.0.0.1:{port}/projects/{key}/index.html", "")
+            for key, (url, marker) in PUBLIC.items():
+                capture(browser, key, url, marker)
+            browser.close()
+    finally:
+        server.terminate()
+        server.wait()

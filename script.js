@@ -206,7 +206,7 @@ $$("[data-case]").forEach((b) =>
       figure.className = "case-hero";
       const img = new Image();
       img.src = p.shot;
-      img.alt = p.name + (b.dataset.case === "nexzo" ? " — captured live product interface" : " — bundled project screenshot");
+      img.alt = p.name + (" — project screenshot");
       figure.append(img);
       wrap.append(figure);
     }
@@ -242,7 +242,7 @@ $$("[data-case]").forEach((b) =>
       a.href = p.url;
       a.target = "_blank";
       a.rel = "noopener";
-      a.textContent = b.dataset.case === "nexzo" ? "View live NEXZO ↗" : "Open bundled project ↗";
+      a.textContent = b.dataset.case === "nexzo" ? "View live NEXZO ↗" : b.dataset.case === "codecollab" ? "Open staging ↗" : "Open bundled project ↗";
       actions.append(a);
     }
     const gh = document.createElement("a");
@@ -278,21 +278,23 @@ dlg.addEventListener("close", () => {
   opener?.focus();
 });
 addEventListener("popstate", () => { if (dlg.open) dlg.close(); });
-[
-  ["pulsechat", "PulseChat", "Realtime messaging"],
-  ["cartforge", "CartForge", "Commerce & catalog APIs"],
-  ["quizops", "QuizOps", "Assessment workflows"],
-  ["taskflow", "TaskFlow Pro", "Task management"],
-  ["studenthub", "StudentHub", "Student records"],
-  ["expenseflow", "ExpenseFlow", "Expense tracking"],
-].forEach(([id, name, description]) => {
-  const a = document.createElement("a");
-  a.href = `projects/${id}/index.html`;
-  a.target = "_blank";
-  a.rel = "noopener";
-  a.innerHTML = `${name}<span>${description} ↗</span>`;
-  $("#experiments").append(a);
-});
+for (const { id, name, detail, url, sourceUrl, label, icon } of window.projectArchive) {
+  const row = document.createElement("article");
+  row.className = "archive-entry";
+  // All metadata and icon paths are authored locally in projects-data.js.
+  row.innerHTML = `
+    <img loading="lazy" src="assets/project-shots/${id}.webp" width="1280" height="720" alt="${name} preview">
+    <div>
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icon}"/></svg>${name}</h3>
+      <p>${detail}</p>
+      <small>${url ? "Public preview" : "Browser demo · Sample data"}</small>
+    </div>
+    <div class="archive-links">
+      <a href="${url || 'projects/' + id + '/index.html'}" target="_blank" rel="noopener" aria-label="Open ${name}">${label || "Live demo"} ↗</a>
+      <a href="${sourceUrl || 'https://github.com/Rudra-801/rudra-sharma-portfolio/tree/main/projects/' + id}" target="_blank" rel="noopener" aria-label="${name} GitHub">GitHub ↗</a>
+    </div>`;
+  $("#experiments").append(row);
+}
 $("#contactForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const f = e.currentTarget;

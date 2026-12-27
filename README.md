@@ -59,7 +59,7 @@ A separate Atlas project, restricted database user and Render service now exist.
 
 The eight NEXZO highlights use distinct captures of the actual deployed application, with source pages and capture bounds documented in [SOURCES.md](assets/nexzo-evidence/SOURCES.md). Screenshots are cropped only; the portfolio does not reconstruct application UI or populate demonstration metrics. The assistant capture shows real tool controls, not an invented conversation. The progress capture contains the application's existing state, not adoption claims. Each frame links to its full-resolution capture and live source page.
 
-The case study documents source-supported task state, personalization ranking, feedback and persistence. The architecture flow is a portfolio explanation, not an application screenshot. CodeCollab remains explicitly marked as an architecture concept in development. InsightHub and GamePro previews are actual bundled application captures with seeded/sample metrics excluded.
+The case study documents source-supported task state, personalization ranking, feedback and persistence. The architecture flow is a portfolio explanation, not an application screenshot. CodeCollab remains explicitly marked as in development with a staging link. InsightHub and GamePro previews are actual bundled application captures with demo content.
 
 ## Project boundaries
 
@@ -75,7 +75,13 @@ The current photograph is the user's uploaded `download(1).png` attachment, pres
 
 ## Verified project demo boundaries
 
-- GamePro: `/projects/gamepro/index.html` — four browser games, functioning search/category filters and device-local launch counts. No invented XP, leaderboard players or win rates. The project cover is an identity graphic, not a product screenshot.
+- GamePro: `/projects/gamepro/index.html` — four browser games, functioning search/category filters and device-local launch counts. No invented XP, leaderboard players or win rates. The preview shows the bundled game library.
 - InsightHub: `/projects/insighthub/index.html` — reading/search/bookmark demo using sample articles. Draft messages stay on the device and are explicitly not sent. Account/publishing services require the independent backend; the portfolio does not collect account passwords for an unavailable service.
-- CodeCollab: in development; links to its actual GitHub repository.
+- CodeCollab: in development; links to [staging](https://codecollab-rudra.web.app/) and GitHub.
 - NEXZO: existing external live project; its infrastructure has not been modified.
+
+## Project previews
+
+View all projects expands the Eternal Doom download site and six browser demos with sample data. The Eternal Doom repository distributes the preview. It does not contain the game source.
+
+GitHub Actions captures eight bundled pages after project changes on main and checks the signed-out Eternal Doom and CodeCollab pages weekly. Run Refresh public project previews manually to update all ten. The workflow commits WebP files only after all selected captures succeed. NEXZO uses separately reviewed evidence and is excluded. Local capture uses a clean browser and requires Node dependencies, Python Playwright, Chromium and Pillow. Run python tools/capture_projects.py from the repository root.
