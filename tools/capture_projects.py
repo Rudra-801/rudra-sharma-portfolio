@@ -1,7 +1,7 @@
 """Capture only bundled demos and two signed-out public landing pages."""
 import io
 import os
-import subprocess
+from urllib.parse import urlsplit
 from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -19,6 +19,17 @@ def capture(browser, key, url, marker):
     page = browser.new_page(viewport={"width": 1280, "height": 720}, reduced_motion="reduce")
     errors = []
     page.on("pageerror", lambda error: errors.append(error.name))
+    if key in LOCAL:
+        directory = (ROOT / "projects" / key).resolve()
+
+        def serve(route):
+            path = (ROOT / urlsplit(route.request.url).path.lstrip("/")).resolve()
+            if path.is_relative_to(directory) and path.is_file():
+                route.fulfill(path=path)
+            else:
+                route.abort()
+
+        page.route("https://preview.invalid/**", serve)
     response = page.goto(url, wait_until="domcontentloaded")
     if not response.ok or page.url.split("/")[2] != url.split("/")[2]:
         raise RuntimeError(key)
@@ -37,18 +48,11 @@ def capture(browser, key, url, marker):
 
 
 if __name__ == "__main__":
-    server = subprocess.Popen(["node", "-e",
-        "require('./backend/server').createApp({store:{}}).listen(0,'127.0.0.1',function(){console.log(this.address().port)})"],
-        cwd=ROOT, stdout=subprocess.PIPE, text=True)
-    try:
-        port = int(server.stdout.readline())
-        with sync_playwright() as playwright:
-            browser = playwright.chromium.launch()
-            for key in ([] if os.getenv("GITHUB_EVENT_NAME") == "schedule" else LOCAL):
-                capture(browser, key, f"http://127.0.0.1:{port}/projects/{key}/index.html", "")
-            for key, (url, marker) in PUBLIC.items():
-                capture(browser, key, url, marker)
-            browser.close()
-    finally:
-        server.terminate()
-        server.wait()
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        if os.getenv("GITHUB_EVENT_NAME") != "schedule":
+            for key in LOCAL:
+                capture(browser, key, f"https://preview.invalid/projects/{key}/index.html", "")
+        for key, (url, marker) in PUBLIC.items():
+            capture(browser, key, url, marker)
+        browser.close()
