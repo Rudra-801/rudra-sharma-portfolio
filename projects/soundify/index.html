@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Soundify — Your Music Universe</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#121212" />
+  <link rel="icon" href="assets/icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+</head>
+<body>
+  <div id="bootSplash" class="boot-splash" aria-live="polite"><div class="splash-logo">S</div><strong>Soundify</strong><span id="bootStatus">Loading your library…</span></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <section class="side-nav-card">
+        <div class="brand" data-view="home"><div class="brand-mark">S</div><strong>Soundify</strong></div>
+        <nav class="nav-group">
+          <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span><span>Home</span></button>
+          <button class="nav-item" data-view="search"><span class="nav-icon">⌕</span><span>Search</span></button>
+        </nav>
+      </section>
+      <section class="library-card">
+        <div class="library-head"><button class="library-title" data-view="library"><span class="nav-icon">▥</span><span>Your Library</span></button><div><button id="importSongsBtn" title="Import music" aria-label="Import music">↓</button><button id="quickCreate" title="Create playlist" aria-label="Create playlist">＋</button></div></div>
+        <div class="library-filters"><button class="lib-chip active" data-view="library">Playlists</button><button class="lib-chip" data-view="artists">Artists</button><button class="lib-chip" data-view="albums">Albums</button></div>
+        <div class="library-search-row"><span>⌕</span><input id="sideLibrarySearch" placeholder="Search in Your Library"/><button title="Recents">≡</button></div>
+        <div class="pinned-library">
+          <button class="side-library-item liked-side" data-view="liked"><span class="side-cover liked-cover">♥</span><span><strong>Liked Songs</strong><small>Playlist</small></span></button>
+          <button class="side-library-item" data-view="local"><span class="side-cover local-side-cover">♫</span><span><strong>Local Songs</strong><small>Your imported music</small></span></button>
+        </div>
+        <div id="playlistList" class="playlist-list"></div><button id="createPlaylistBtn" hidden></button>
+      </section>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="history-buttons"><button id="backBtn" aria-label="Back">‹</button><button id="forwardBtn" aria-label="Forward">›</button></div>
+        <button class="home-orb" data-view="home" aria-label="Home">⌂</button>
+        <div class="top-search-shell" id="topSearchShell"><span>⌕</span><input id="topSearchInput" placeholder="What do you want to play?" /><button class="search-extra" title="Browse">▣</button></div>
+        <div class="top-actions"><button class="top-icon-btn" title="Notifications">♧</button><button class="top-icon-btn" title="Friend activity">♙</button><button class="top-icon-btn source-settings-btn" id="spotifyConnectBtn" title="Music sources" aria-label="Music sources">♫</button><button class="top-icon-btn" data-view="settings" title="Settings">⚙</button><button class="profile-btn" id="profileBtn">R</button></div>
+      </header>
+      <section id="view" class="view"></section>
+    </main>
+
+    <aside class="now-side-panel" id="nowSidePanel">
+      <div class="now-side-head"><strong>Now playing</strong><button id="closeNowSide" title="Close panel">×</button></div>
+      <div id="nowSideBody" class="now-side-body">
+        <div class="now-side-empty">Play a track to see artwork, artist details, lyrics and what's next.</div>
+      </div>
+    </aside>
+
+    <aside class="queue-panel" id="queuePanel"><div class="queue-head"><strong>Queue</strong><button id="closeQueue">×</button></div><div id="queueList"></div></aside>
+  </div>
+
+  <footer class="player" id="player">
+    <div class="now-playing"><div id="playerCover" class="mini-cover cover-1">♪</div><div class="track-meta"><strong id="playerTitle">Select a track</strong><span id="playerArtist">Soundify</span></div><button id="likeCurrent" class="icon-btn heart-btn" title="Save to Liked Songs">♡</button></div>
+    <div class="player-center"><div class="controls"><button id="shuffleBtn" class="icon-btn" title="Shuffle">⤨</button><button id="prevBtn" class="icon-btn big">⏮</button><button id="playBtn" class="play-btn">▶</button><button id="nextBtn" class="icon-btn big">⏭</button><button id="repeatBtn" class="icon-btn" title="Repeat">↻</button></div><div class="timeline"><span id="currentTime">0:00</span><input id="seekBar" type="range" min="0" max="100" value="0" /><span id="duration">0:00</span></div></div>
+    <div class="player-right"><button id="lyricsBtn" class="icon-btn" title="Lyrics">⌕</button><button id="nowPlayingBtn" class="icon-btn active" title="Now Playing">▣</button><button id="queueBtn" class="icon-btn" title="Queue">☷</button><button class="icon-btn" title="Connect to a device">▯</button><span class="speaker">🔊</span><input id="volumeBar" type="range" min="0" max="1" step="0.01" value="0.75" /><button class="icon-btn" title="Full screen">⛶</button></div>
+  </footer>
+<div id="nowPlayingOverlay" class="now-playing-overlay" aria-hidden="true">
+    <button id="closeNowPlaying" class="overlay-close" aria-label="Close">×</button>
+    <div class="np-layout">
+      <div class="np-art-wrap"><div id="npArtwork" class="np-art cover-1">♪</div></div>
+      <div class="np-details">
+        <div class="eyebrow">NOW PLAYING</div>
+        <h1 id="npTitle">Select a track</h1>
+        <p id="npArtist">Soundify</p>
+        <p id="npAlbum"></p>
+        <div class="np-actions"><button id="npLike" class="pill secondary">♡ Like</button><button id="npAddPlaylist" class="pill secondary">＋ Playlist</button></div>
+        <div class="lyrics-card"><div class="lyrics-head"><strong>Lyrics</strong><button id="editLyricsBtn" class="pill secondary">Edit</button></div><div id="lyricsContent" class="lyrics-content">No lyrics saved for this track.</div></div>
+      </div>
+    </div>
+  </div>
+  <div id="trackContextMenu" class="context-menu" hidden></div>
+  <div id="toast" class="toast"></div>
+  <div id="modalRoot"></div>
+  <input id="songPicker" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac" multiple hidden />
+  <input id="folderPicker" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac" webkitdirectory directory multiple hidden />
+  <audio id="audio"></audio>
+  <script src="script.js"></script>
+  <script>if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>

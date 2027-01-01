@@ -12,7 +12,7 @@ PUBLIC = {
     "eternaldoom": ("https://eternal-doom-game.web.app/", "Even gods"),
     "codecollab": ("https://codecollab-rudra.web.app/", "Build Faster"),
 }
-LOCAL = "insighthub gamepro pulsechat cartforge quizops taskflow studenthub expenseflow".split()
+LOCAL = "soundify insighthub gamepro pulsechat cartforge quizops taskflow studenthub expenseflow".split()
 
 
 def capture(browser, key, url, marker):

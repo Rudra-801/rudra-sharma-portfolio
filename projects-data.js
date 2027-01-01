@@ -75,6 +75,7 @@ window.portfolioProjects = {
 };
 
 window.projectArchive = [
+  { id: "soundify", name: "Soundify", detail: "Music player · Local imports, playlists and search", label: "Open player", status: "Web app · Six demo tracks", icon: "M9 17V5l12-3v12 M9 9l12-3 M9 17a3 3 0 1 1-3-3h3 M21 14a3 3 0 1 1-3-3h3" },
   { id: "eternaldoom", name: "Eternal Doom", detail: "Dark fantasy adventure · Windows preview", url: "https://eternal-doom-game.web.app/", sourceUrl: "https://github.com/Rudra-801/eternal-doom-game", label: "Download site", icon: "M12 2 9 6v9l3 3 3-3V6z M5 14l7 4 7-4 M12 18v4" },
   { id: "pulsechat", name: "PulseChat", detail: "Channel messaging simulation", icon: "M3 4h18v13H9l-6 4z M6 11h3l2-4 3 7 2-3h2" },
   { id: "cartforge", name: "CartForge", detail: "Product filters and checkout simulation", icon: "M2 4h3l3 12h11l3-9H6 M9 20h2m6 0h2" },

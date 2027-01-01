@@ -175,3 +175,21 @@ test("NEXZO highlights use distinct traceable real evidence assets", () => {
   }
   assert.equal(context.window.portfolioProjects.nexzo.url, "https://personalized-recommendersystem.web.app/");
 });
+
+test("Soundify web shell and six seekable demo tracks are served by Express", async () => {
+  await withServer({}, async base => {
+    const root = base + "/projects/soundify/";
+    for (const file of ["index.html","script.js","sw.js","style.css","manifest.webmanifest","assets/icon.png"]) {
+      const r = await fetch(root + file);
+      assert.equal(r.status, 200, file);
+      await r.arrayBuffer();
+    }
+    const tracks = fs.readdirSync(path.join(__dirname,"../projects/soundify/assets/audio"));
+    assert.equal(tracks.length, 6);
+    for (const name of tracks) {
+      const r = await fetch(root + "assets/audio/" + name, { headers: { Range: "bytes=0-11" } });
+      assert.equal(r.status, 206, name);
+      assert.match(Buffer.from(await r.arrayBuffer()).toString("latin1"), /^RIFF[\s\S]{4}WAVE$/);
+    }
+  });
+});

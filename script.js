@@ -278,7 +278,7 @@ dlg.addEventListener("close", () => {
   opener?.focus();
 });
 addEventListener("popstate", () => { if (dlg.open) dlg.close(); });
-for (const { id, name, detail, url, sourceUrl, label, icon } of window.projectArchive) {
+for (const { id, name, detail, url, sourceUrl, label, status, icon } of window.projectArchive) {
   const row = document.createElement("article");
   row.className = "archive-entry";
   // All metadata and icon paths are authored locally in projects-data.js.
@@ -287,7 +287,7 @@ for (const { id, name, detail, url, sourceUrl, label, icon } of window.projectAr
     <div>
       <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icon}"/></svg>${name}</h3>
       <p>${detail}</p>
-      <small>${url ? "Public preview" : "Browser demo · Sample data"}</small>
+      <small>${status || (url ? "Public preview" : "Browser demo · Sample data")}</small>
     </div>
     <div class="archive-links">
       <a href="${url || 'projects/' + id + '/index.html'}" target="_blank" rel="noopener" aria-label="Open ${name}">${label || "Live demo"} ↗</a>

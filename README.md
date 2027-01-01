@@ -82,6 +82,10 @@ The current photograph is the user's uploaded `download(1).png` attachment, pres
 
 ## Project previews
 
-View all projects expands the Eternal Doom download site and six browser demos with sample data. The Eternal Doom repository distributes the preview. It does not contain the game source.
+View all projects includes Soundify, the Eternal Doom download site and six browser demos with sample data. The Eternal Doom repository distributes the preview. It does not contain the game source.
 
-GitHub Actions captures eight bundled pages after project changes on main and checks the signed-out Eternal Doom and CodeCollab pages weekly. Run Refresh public project previews manually to update all ten. The workflow commits WebP files only after all selected captures succeed. NEXZO uses separately reviewed evidence and is excluded. Local capture uses a clean browser and requires Python Playwright, Chromium and Pillow. Run python tools/capture_projects.py from the repository root.
+GitHub Actions captures nine bundled pages after project changes on main and checks the signed-out Eternal Doom and CodeCollab pages weekly. Run Refresh public project previews manually to update all eleven. The workflow commits WebP files only after all selected captures succeed. NEXZO uses separately reviewed evidence and is excluded. Local capture uses a clean browser and requires Python Playwright, Chromium and Pillow. Run python tools/capture_projects.py from the repository root.
+
+### Soundify
+
+[Open the web player](https://rudra-sharma-portfolio.onrender.com/projects/soundify/index.html). Express serves the web client and supports audio range requests. Demo tracks, browser imports, playlists and likes work without a server account. User music stays in the browser. External catalog services depend on provider availability. Spotify requires separate configuration. The contact database is independent.
