@@ -102,7 +102,14 @@ function navigate(target,push=true){state.view=target;if(push){state.history=sta
 function render(){renderPlaylists();updateSpotifyButton();if(state.view==='home')return renderHome();if(state.view==='search')return renderSearch();if(state.view==='library')return renderLibrary();if(state.view==='artists')return renderArtists();if(state.view==='albums')return renderAlbums();if(state.view==='discover')return renderDiscover();if(state.view==='settings')return renderSettings();if(state.view==='liked')return renderLiked();if(state.view==='local')return renderLocal();if(state.view.startsWith('playlist:'))return renderPlaylist(state.view.split(':')[1]);renderHome();}
 function greeting(){const h=new Date().getHours();return h<12?'morning':h<18?'afternoon':'evening'}
 function coverClass(t){return t.cover||'cover-6'}
-function coverInner(t,cls='cover-img'){return t?.artwork?`<img class="${cls}" src="${esc(t.artwork)}" alt="">`:'♪'}
+// External artwork can expire independently of a playable track.
+document.addEventListener('error', event => {
+  const img = event.target;
+  if (img instanceof HTMLImageElement && img.hasAttribute('data-track-art')) {
+    img.replaceWith(document.createTextNode('♪'));
+  }
+}, true);
+function coverInner(t,cls='cover-img'){return t?.artwork?`<img data-track-art loading="lazy" class="${cls}" src="${esc(t.artwork)}" alt="">`:'♪'}
 function cardCover(t){return `<div class="cover ${coverClass(t)}">${coverInner(t)}</div>`}
 function smallCover(t){return `<div class="small-cover ${coverClass(t)}">${coverInner(t,'small-cover-img')}</div>`}
 function sourceBadge(t){const label=t.kind==='spotify'?'Spotify • Full':t.kind==='audius'?'Audius • Full':t.kind==='local'?'Local • Full':t.kind==='demo'?'Demo':'';return label?`<span class="online-badge source-${t.kind}">${label}</span>`:'';}
